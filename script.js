@@ -9,16 +9,30 @@ let button7 = document.querySelector("#button7");
 let buttonMale = document.querySelector("#buttonMale");
 let buttonFemale = document.querySelector("#buttonFemale");
 
-let selectedCombination = "none";
-let selectedGender = "male";
+let selectedCombination = 0;
+let selectedGender = 1;
+
+let soundClick = new Audio("click.MP3");
+let soundHover = new Audio("hover.MP3");
+let soundSelectedClick = new Audio("selected click.MP3");
+let soundSelectedHover = new Audio("selected hover.MP3");
+function hoverSound(i, gender){
+    if(((gender) && (i == selectedGender)) || ((!gender) && (i == selectedCombination))){
+        soundSelectedHover.currentTime = 0;
+        soundSelectedHover.play();
+    }else{
+        soundHover.currentTime = 0;
+        soundHover.play();
+    }
+};
 
 function format(list, selectedGender){
     if(list.genderNeutral){
         list = list.male;
     }else{
-        if(selectedGender == "male"){
+        if(selectedGender == 1){
             list = list.male;
-        }else if(selectedGender == "female"){
+        }else if(selectedGender == 2){
             list = list.female;
         };
     };
@@ -31,7 +45,7 @@ function selectButton(clickedButton){
     document.querySelectorAll(".buttonCombination").forEach(button => {button.classList.remove("active")});
     if(clickedButton != 0){
         clickedButton.classList.add("active");
-    }
+    };
 };
 
 function selectButtonGender(clickedButton){
@@ -44,29 +58,40 @@ function selectButtonGender(clickedButton){
 let buttons = [0, button1, button2, button3, button4, button5, button6, button7];
 function combination(i, bypass){
     if((i == selectedCombination) && (!bypass)){
+        soundSelectedClick.currentTime = 0;
+        soundSelectedClick.play();
+
         everything.innerHTML = format(lists[0], selectedGender);
         selectButton(buttons[0]);
         selectedCombination = 0;
     }else{
+        if(!bypass){
+            soundClick.currentTime = 0;
+            soundClick.play();
+        }
+
         everything.innerHTML = format(lists[i], selectedGender);
         selectButton(buttons[i]);
         selectedCombination = i;
-    }
-    
+    };    
 };
 
 let buttonsGender = [buttonMale, buttonFemale];
-function gender(i){
-    if(i == 1){
-        selectedGender = "male";
-    }else if(i == 2){
-        selectedGender = "female";
-    };
+function gender(i, bypass){
+    if((i == selectedGender) && (!bypass)){
+        soundSelectedClick.currentTime = 0;
+        soundSelectedClick.play();
+    }else if(!bypass){
+        soundClick.currentTime = 0;
+        soundClick.play();
+    }
+
+    selectedGender = i;
     if(selectedCombination != "none"){
         combination(selectedCombination, true);
     };
     selectButtonGender(buttonsGender[i-1]);
 };
 
-gender(1);
-combination(0);
+gender(1, true);
+combination(0, true);
