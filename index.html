@@ -5,25 +5,25 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Mutation Wizard</title>
-        <link rel="icon" type="image/svg" href="HYPS1 zoom.svg">
+        <link rel="icon" type="image/svg" href="favicon.svg">
         <link rel="stylesheet" href="style.css"/>
     </head>
     <body>
         <aside class="sidebar-wrapper">
 
         <nav class="sidebar combinations">
-            <button id="button1" class="buttonCombination" onclick="combination(1)" onmouseenter="hoverSound(1)">Highlands Build</button>
-            <button id="button2" class="buttonCombination" onclick="combination(2)" onmouseenter="hoverSound(2)">Mangrove Build</button>
-            <button id="button3" class="buttonCombination" onclick="combination(3)" onmouseenter="hoverSound(3)">Delta Build</button>
-            <button id="button4" class="buttonCombination" onclick="combination(4)" onmouseenter="hoverSound(4)">Swamp Build</button>
-            <button id="button5" class="buttonCombination" onclick="combination(5)" onmouseenter="hoverSound(5)">North Lake Build</button>
-            <button id="button6" class="buttonCombination" onclick="combination(6)" onmouseenter="hoverSound(6)">West Rail Build</button>
-            <button id="button7" class="buttonCombination" onclick="combination(7)" onmouseenter="hoverSound(7)">South Plains Build</button>
+            <button id="button1" class="buttonCombination" onclick="combination(1)" onmouseenter="hoverSound(1)" onmouseleave="resetHover()">Highlands Build</button>
+            <button id="button2" class="buttonCombination" onclick="combination(2)" onmouseenter="hoverSound(2)" onmouseleave="resetHover()">Mangrove Build</button>
+            <button id="button3" class="buttonCombination" onclick="combination(3)" onmouseenter="hoverSound(3)" onmouseleave="resetHover()">Delta Build</button>
+            <button id="button4" class="buttonCombination" onclick="combination(4)" onmouseenter="hoverSound(4)" onmouseleave="resetHover()">Swamp Build</button>
+            <button id="button5" class="buttonCombination" onclick="combination(5)" onmouseenter="hoverSound(5)" onmouseleave="resetHover()">North Lake Build</button>
+            <button id="button6" class="buttonCombination" onclick="combination(6)" onmouseenter="hoverSound(6)" onmouseleave="resetHover()">West Rail Build</button>
+            <button id="button7" class="buttonCombination" onclick="combination(7)" onmouseenter="hoverSound(7)" onmouseleave="resetHover()">South Plains Build</button>
         </nav>
 
         <nav class="sidebar gender">
-            <button id="buttonMale" class="buttonGender" onclick="gender(1)" onmouseenter="hoverSound(1, true)">Male</button>
-            <button id="buttonFemale" class="buttonGender" onclick="gender(2)" onmouseenter="hoverSound(2, true)">Female</button>
+            <button id="buttonMale" class="buttonGender" onclick="gender(1)" onmouseenter="hoverSound(1, true)" onmouseleave="resetHover()">Male</button>
+            <button id="buttonFemale" class="buttonGender" onclick="gender(2)" onmouseenter="hoverSound(2, true)" onmouseleave="resetHover()">Female</button>
         </nav>
 
         </aside>
@@ -31,6 +31,7 @@
         <div id="everything"><ul><li>Loading</li></ul></div>
 
         <script src="lists.js"></script>
+        <script src="hackingtonsversion.js"></script> <!-- If missing, that's intended don't worry -->
         <script src="script.js"></script>
     </body>
 </html>
