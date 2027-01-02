@@ -52,6 +52,11 @@ button{
     padding: 10px
 }
 
+button.hovered{
+    outline: 2px solid #99DFEB;
+    outline-offset: -7px;
+}
+
 button.active{
     background-color: #99DFEB;
     color: #1E1E1E;
