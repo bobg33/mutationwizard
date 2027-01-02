@@ -1,9 +1,11 @@
-const none = {
+const none = { // welcome text. yes, its a "combination"
     "genderNeutral": true,
     "male": [
-        "<h1>Welcome to the Mutation Wizard!</h1><p></p>This Wizard is made to help you choose the best mutations for the playstyle you choose.</p><p>It is very simple. You click on a combination and the list of mutations in the order you should choose them appears.</p><p>That's it, enjoy your wizard!"
+        "<h1>Welcome to the Mutation Wizard!</h1><p>This Wizard is made to help you choose the best mutations for the playstyle you choose.</p><p>It is very simple. You click on a combination and the list of mutations in the order you should choose them appears.</p><p>That's it, enjoy your wizard!</p>"
     ]
 }
+
+// credit to TheUltimateGamer (aka Jambrabzk) for the lists
 
 const highlands_build = {
     "genderNeutral": false,
@@ -82,8 +84,8 @@ const delta_build = {
     "male": [
         "Congenital Hipoglesia",
         "Photosynthetic Regeneration",
-        "Hydrodynamic",
         "Multichambered lungs",
+        "Hydrodynamic",
 
         "Hypervingilance",
         "Efficent Digestion",
